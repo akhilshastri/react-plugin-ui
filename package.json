@@ -1,0 +1,24 @@
+{
+  "name": "react-plugin-architecture",
+  "version": "1.0.0",
+  "description": "Plugin-based React architecture with Module Federation",
+  "private": true,
+  "scripts": {
+    "dev": "concurrently \"pnpm --filter @app/host dev\" \"pnpm --filter @plugin/dashboard dev\" \"pnpm --filter @plugin/analytics dev\" \"pnpm --filter @plugin/settings dev\"",
+    "build": "pnpm build:shared && pnpm build:plugins && pnpm build:host",
+    "build:shared": "pnpm --filter \"@shared/*\" build",
+    "build:plugins": "pnpm --filter \"@plugin/*\" build",
+    "build:host": "pnpm --filter @app/host build",
+    "preview": "pnpm --filter @app/host preview",
+    "clean": "pnpm -r exec rm -rf dist node_modules",
+    "type-check": "pnpm -r exec tsc --noEmit"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2",
+    "typescript": "^5.3.3"
+  },
+  "engines": {
+    "node": ">=18.0.0",
+    "pnpm": ">=8.0.0"
+  }
+}
